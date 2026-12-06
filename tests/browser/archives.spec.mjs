@@ -14,6 +14,10 @@ test('dashboard renders and navigates',async({page},info)=>{
     await expect(page.getByRole('navigation',{name:'Archives'})).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('navigation',{name:'Archives'})).toBeHidden();
+    const viewport=page.viewportSize();
+    await page.setViewportSize({width:320,height:viewport.height});
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+    await page.setViewportSize(viewport);
   }
   const hero=page.locator('.hero-photo');
   await expect.poll(()=>hero.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
