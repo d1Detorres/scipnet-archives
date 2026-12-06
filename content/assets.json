@@ -1,0 +1,62 @@
+[
+  {
+    "file": "public/media/foundation-logo.png",
+    "title": "SCP Foundation logo",
+    "creator": "far2 and Aelanna",
+    "source": "https://scp-wiki.wikidot.com/art:foundation-icons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Displayed in reverse on dark backgrounds."
+  },
+  {
+    "file": "public/media/scp-085-cassy.webp",
+    "title": "Cassy (scp085-03.png)",
+    "creator": "Yubi Shines",
+    "source": "https://scp-wiki.wdfiles.com/local--files/scp-085/scp085-03.png",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Resized and encoded as WebP. Reviewed using SCP-085’s original license box."
+  },
+  {
+    "file": "public/media/world.geojson",
+    "title": "Natural Earth 1:110m Land, v5.1.2",
+    "creator": "Natural Earth contributors",
+    "source": "https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson",
+    "license": "Public domain",
+    "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "modifications": "Projected into simplified interface graphics."
+  },
+  {
+    "file": "public/media/corridor.webp",
+    "title": "Research facility corridor",
+    "creator": "SCiPNET Archives (generated for this project)",
+    "source": "https://github.com/d1Detorres/scipnet-archives",
+    "license": "CC BY-SA 3.0 dedication to the extent rights apply",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Original generated illustration, optimized as WebP, no canonical location implied."
+  },
+  {
+    "file": "@fontsource-variable/inter",
+    "title": "Inter",
+    "creator": "Rasmus Andersson",
+    "source": "https://github.com/rsms/inter",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org/"
+  },
+  {
+    "file": "@fontsource/ibm-plex-mono",
+    "title": "IBM Plex Mono",
+    "creator": "IBM",
+    "source": "https://github.com/IBM/plex",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org/"
+  },
+  {
+    "file": "@fontsource/barlow-condensed",
+    "title": "Barlow Condensed",
+    "creator": "Jeremy Tribby",
+    "source": "https://github.com/jpt/barlow",
+    "license": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org/"
+  }
+]

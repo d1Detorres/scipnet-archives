@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "site-19",
+    "id": "SITE-19",
+    "title": "Site-19",
+    "kind": "Facilities",
+    "summary": "A major containment installation appearing across many SCP stories.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Location unspecified in this entry",
+      "region": "Unknown",
+      "type": "Containment",
+      "precision": "Unknown"
+    },
+    "links": []
+  },
+  {
+    "slug": "site-64",
+    "id": "SITE-64",
+    "title": "Storage Site-64",
+    "kind": "Facilities",
+    "summary": "An underground Oregon site that stores anomalous art and paratechnology.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Forest Park, Portland, Oregon",
+      "region": "North America",
+      "type": "Storage",
+      "precision": "Approximate",
+      "longitude": -122.76,
+      "latitude": 45.57
+    },
+    "links": []
+  },
+  {
+    "slug": "site-65",
+    "id": "SITE-65",
+    "title": "Site-65",
+    "kind": "Facilities",
+    "summary": "A Canadian facility situated in the prairie north of Saskatoon.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Saskatoon region, Saskatchewan",
+      "region": "North America",
+      "type": "Containment",
+      "precision": "Approximate",
+      "longitude": -106.67,
+      "latitude": 52.27
+    },
+    "links": []
+  },
+  {
+    "slug": "site-14",
+    "id": "SITE-14",
+    "title": "Protected Site-14",
+    "kind": "Facilities",
+    "summary": "A Sacramento installation housing the Telecommunications Monitoring Office.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Sacramento, California",
+      "region": "North America",
+      "type": "Monitoring",
+      "precision": "Approximate",
+      "longitude": -121.49,
+      "latitude": 38.58
+    },
+    "links": [
+      {
+        "to": "tmo",
+        "evidence": "https://scp-wiki.wikidot.com/secure-facilities-locations"
+      }
+    ]
+  },
+  {
+    "slug": "site-62",
+    "id": "SITE-62",
+    "title": "Dimensional Site-62",
+    "kind": "Facilities",
+    "summary": "A high-security installation developed around and within SCP-004.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Location redacted in source",
+      "region": "Undisclosed",
+      "type": "Containment",
+      "precision": "Undisclosed"
+    },
+    "links": [
+      {
+        "to": "scp-004",
+        "evidence": "https://scp-wiki.wikidot.com/secure-facilities-locations"
+      }
+    ]
+  },
+  {
+    "slug": "site-87",
+    "id": "SITE-87",
+    "title": "Site-87",
+    "kind": "Facilities",
+    "summary": "A research installation founded to study anomalies surrounding Sloth’s Pit.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Sloth’s Pit, Wisconsin (fictional)",
+      "region": "North America",
+      "type": "Research",
+      "precision": "Fictional"
+    },
+    "links": [
+      {
+        "to": "s-c-plastics",
+        "evidence": "https://scp-wiki.wikidot.com/the-s-c-plastics-hub"
+      }
+    ]
+  },
+  {
+    "slug": "site-43",
+    "id": "SITE-43",
+    "title": "Site-43",
+    "kind": "Facilities",
+    "summary": "The setting of On Guard 43 and associated stories about a Canadian research and containment site.",
+    "source": "https://scp-wiki.wikidot.com/secure-facility-dossier-site-43",
+    "location": {
+      "label": "Ontario, Canada (regional reference)",
+      "region": "North America",
+      "type": "Research",
+      "precision": "Approximate",
+      "longitude": -81.7,
+      "latitude": 43.4
+    },
+    "links": [
+      {
+        "to": "on-guard-43",
+        "evidence": "https://scp-wiki.wikidot.com/on-guard-43-hub"
+      }
+    ]
+  },
+  {
+    "slug": "marion-wheeler",
+    "id": "PER-001",
+    "title": "Marion Wheeler",
+    "kind": "Personnel",
+    "summary": "Chief of Antimemetics in qntm’s Antimemetics Division stories.",
+    "source": "https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five",
+    "links": [
+      {
+        "to": "we-need-to-talk",
+        "evidence": "https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five"
+      },
+      {
+        "to": "scp-055",
+        "evidence": "https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five"
+      }
+    ]
+  },
+  {
+    "slug": "dr-gears",
+    "id": "PER-002",
+    "title": "Dr. Charles Gears",
+    "kind": "Personnel",
+    "summary": "Foundation researcher profiled in the SCP Wiki’s collaborative character dossier.",
+    "source": "https://scp-wiki.wikidot.com/personnel-and-character-dossier",
+    "links": []
+  },
+  {
+    "slug": "maria-jones",
+    "id": "PER-003",
+    "title": "Maria Jones",
+    "kind": "Personnel",
+    "summary": "Director of RAISA in the Foundation Departments directory.",
+    "source": "https://scp-wiki.wikidot.com/departments",
+    "links": [
+      {
+        "to": "raisa",
+        "evidence": "https://scp-wiki.wikidot.com/departments"
+      }
+    ]
+  },
+  {
+    "slug": "mtf-alpha-1",
+    "id": "MTF A-1",
+    "title": "Alpha-1 · Red Right Hand",
+    "kind": "Task Forces",
+    "summary": "A task force reporting directly to the O5 Council in the Mobile Task Forces directory.",
+    "source": "https://scp-wiki.wikidot.com/task-forces",
+    "links": []
+  },
+  {
+    "slug": "mtf-beta-7",
+    "id": "MTF B-7",
+    "title": "Beta-7 · Maz Hatters",
+    "kind": "Task Forces",
+    "summary": "The roster identifies Beta-7 as a specialist unit for hazardous anomalous materials.",
+    "source": "https://scp-wiki.wikidot.com/task-forces",
+    "links": []
+  },
+  {
+    "slug": "mtf-eta-10",
+    "id": "MTF E-10",
+    "title": "Eta-10 · See No Evil",
+    "kind": "Task Forces",
+    "summary": "The task force roster assigns Eta-10 to anomalies involving visual hazards.",
+    "source": "https://scp-wiki.wikidot.com/task-forces",
+    "links": []
+  },
+  {
+    "slug": "mtf-mu-13",
+    "id": "MTF M-13",
+    "title": "Mu-13 · Ghostbusters",
+    "kind": "Task Forces",
+    "summary": "Mu-13 investigates incorporeal and spectral entities in the task force roster.",
+    "source": "https://scp-wiki.wikidot.com/task-forces",
+    "links": []
+  },
+  {
+    "slug": "mtf-nu-7",
+    "id": "MTF N-7",
+    "title": "Nu-7 · Hammer Down",
+    "kind": "Task Forces",
+    "summary": "A large response unit for incidents and major losses of contact with facilities.",
+    "source": "https://scp-wiki.wikidot.com/task-forces",
+    "links": []
+  },
+  {
+    "slug": "goc",
+    "id": "GOI · GOC",
+    "title": "Global Occult Coalition",
+    "kind": "Groups of Interest",
+    "summary": "An international coalition that confronts anomalous threats in its own collection of stories.",
+    "source": "https://scp-wiki.wikidot.com/goc-hub-page",
+    "links": []
+  },
+  {
+    "slug": "chaos-insurgency",
+    "id": "GOI · CI",
+    "title": "Chaos Insurgency",
+    "kind": "Groups of Interest",
+    "summary": "A recurring adversary with varying origins and objectives across continuities.",
+    "source": "https://scp-wiki.wikidot.com/chaos-insurgency-hub",
+    "links": []
+  },
+  {
+    "slug": "serpents-hand",
+    "id": "GOI · SH",
+    "title": "Serpent’s Hand",
+    "kind": "Groups of Interest",
+    "summary": "A loose movement aligned with the Wanderers’ Library and wider access to the anomalous.",
+    "source": "https://scp-wiki.wikidot.com/serpent-s-hand-hub",
+    "links": []
+  },
+  {
+    "slug": "broken-god",
+    "id": "GOI · COTBG",
+    "title": "Church of the Broken God",
+    "kind": "Groups of Interest",
+    "summary": "An assembly of religious traditions centered on a fragmented mechanical deity.",
+    "source": "https://scp-wiki.wikidot.com/church-of-the-broken-god-hub",
+    "links": []
+  },
+  {
+    "slug": "marshall-carter-dark",
+    "id": "GOI · MC&D",
+    "title": "Marshall, Carter & Dark",
+    "kind": "Groups of Interest",
+    "summary": "A dealer in anomalous artifacts and experiences for an exclusive clientele.",
+    "source": "https://scp-wiki.wikidot.com/marshall-carter-and-dark-hub",
+    "links": []
+  },
+  {
+    "slug": "anderson-robotics",
+    "id": "GOI · AR",
+    "title": "Anderson Robotics",
+    "kind": "Groups of Interest",
+    "summary": "A commercial enterprise specializing in anomalous robotics and related technology.",
+    "source": "https://scp-wiki.wikidot.com/anderson-robotics-hub",
+    "links": []
+  },
+  {
+    "slug": "raisa",
+    "id": "DEPT · RAISA",
+    "title": "Records and Information Security",
+    "kind": "Departments",
+    "summary": "The Recordkeeping and Information Security Administration maintains Foundation information and manages access to it.",
+    "source": "https://scp-wiki.wikidot.com/departments",
+    "links": []
+  },
+  {
+    "slug": "ethics",
+    "id": "DEPT · EC",
+    "title": "Ethics Committee",
+    "kind": "Departments",
+    "summary": "The committee reviews the ethical implications of Foundation decisions.",
+    "source": "https://scp-wiki.wikidot.com/departments",
+    "links": []
+  },
+  {
+    "slug": "tmo",
+    "id": "DEPT · TMO",
+    "title": "Telecommunications Monitoring Office",
+    "kind": "Departments",
+    "summary": "The office processes information derived from telephone traffic in Foundation fiction.",
+    "source": "https://scp-wiki.wikidot.com/departments",
+    "links": []
+  },
+  {
+    "slug": "pataphysics",
+    "id": "DEPT · PATA",
+    "title": "Pataphysics Department",
+    "kind": "Departments",
+    "summary": "A division concerned with narratives and their influence on Foundation reality.",
+    "source": "https://scp-wiki.wikidot.com/departments",
+    "links": []
+  },
+  {
+    "slug": "incident-087",
+    "id": "EXP · 087-I",
+    "title": "SCP-087 exploration I",
+    "kind": "Incidents",
+    "summary": "The first expedition log documents an initial descent into SCP-087.",
+    "source": "https://scp-wiki.wikidot.com/document-087-i",
+    "links": [
+      {
+        "to": "scp-087",
+        "evidence": "https://scp-wiki.wikidot.com/document-087-i"
+      }
+    ]
+  },
+  {
+    "slug": "incident-5000",
+    "id": "INC · 5000",
+    "title": "SCP-5000 recovery",
+    "kind": "Incidents",
+    "summary": "The recovered suit and its records frame the events of the SCP-5000 account.",
+    "source": "https://scp-wiki.wikidot.com/scp-5000",
+    "links": [
+      {
+        "to": "scp-5000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-5000"
+      }
+    ]
+  },
+  {
+    "slug": "incident-004",
+    "id": "INC · 004",
+    "title": "SCP-004 discovery",
+    "kind": "Incidents",
+    "summary": "The SCP-004 chronology records the discovery of the keys and the property before the creation of Site-62.",
+    "source": "https://scp-wiki.wikidot.com/scp-004",
+    "links": [
+      {
+        "to": "scp-004",
+        "evidence": "https://scp-wiki.wikidot.com/scp-004"
+      },
+      {
+        "to": "site-62",
+        "evidence": "https://scp-wiki.wikidot.com/secure-facilities-locations"
+      }
+    ]
+  },
+  {
+    "slug": "we-need-to-talk",
+    "id": "TALE · 055",
+    "title": "We Need To Talk About Fifty-Five",
+    "kind": "Tales",
+    "summary": "Marion Wheeler tries to bring O5-8 up to speed on the Antimemetics Division.",
+    "source": "https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five",
+    "links": [
+      {
+        "to": "scp-055",
+        "evidence": "https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five"
+      }
+    ]
+  },
+  {
+    "slug": "antimemetics",
+    "id": "CANON · AD",
+    "title": "Antimemetics Division",
+    "kind": "Canons",
+    "summary": "A continuity about information that prevents people from learning or remembering it. The source hub lists the reading order.",
+    "source": "https://scp-wiki.wikidot.com/antimemetics-division-hub",
+    "links": [
+      {
+        "to": "we-need-to-talk",
+        "evidence": "https://scp-wiki.wikidot.com/antimemetics-division-hub"
+      },
+      {
+        "to": "scp-055",
+        "evidence": "https://scp-wiki.wikidot.com/antimemetics-division-hub"
+      }
+    ]
+  },
+  {
+    "slug": "on-guard-43",
+    "id": "CANON · OG43",
+    "title": "On Guard 43",
+    "kind": "Canons",
+    "summary": "A shared continuity focused on Site-43. The source hub organizes the reading sequence.",
+    "source": "https://scp-wiki.wikidot.com/on-guard-43-hub",
+    "links": [
+      {
+        "to": "scp-7000",
+        "evidence": "https://scp-wiki.wikidot.com/on-guard-43-hub"
+      }
+    ]
+  },
+  {
+    "slug": "s-c-plastics",
+    "id": "CANON · SCP",
+    "title": "S & C Plastics",
+    "kind": "Canons",
+    "summary": "An interconnected collection following Foundation staff in the fictional town of Sloth’s Pit.",
+    "source": "https://scp-wiki.wikidot.com/the-s-c-plastics-hub",
+    "links": []
+  }
+]

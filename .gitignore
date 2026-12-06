@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.scipnet-cache/
+playwright-report/
+test-results/
+.env
