@@ -1,0 +1,9 @@
+---
+import Shell from '../layouts/Shell.astro';
+import PageTitle from '../components/PageTitle.astro';
+import {url} from '../lib/data';
+---
+<Shell title="Record unavailable" noIndex>
+  <PageTitle eyebrow="404 · Archive routing" title="Record unavailable" summary="The address does not match a published page. Try searching the archive or return to the operations overview."/>
+  <div class="article-tools"><a class="button primary" href={url('search/')}>Search archives</a><a class="button" href={url()}>Return to overview</a></div>
+</Shell>

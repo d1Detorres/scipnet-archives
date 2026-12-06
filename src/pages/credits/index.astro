@@ -1,0 +1,12 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import assets from '../../../content/assets.json';
+---
+<Shell title="Third-party credits">
+  <PageTitle eyebrow="Project information" title="Third-party credits" summary="Provenance and licenses for the archive’s visual assets, typefaces, and content sources."/>
+  <section class="cards">
+    {assets.map(asset=><section class="entry-card"><h2>{asset.title}</h2><p>{asset.creator}</p><p><a href={asset.source}>Source</a> · <a href={asset.licenseUrl}>{asset.license}</a></p>{'modifications' in asset&&<p>{asset.modifications}</p>}</section>)}
+    <section class="entry-card"><h2>SCP Wiki and SCP Data API</h2><p><a href="https://scp-wiki.wikidot.com/">SCP Wiki</a> authors wrote the imported fiction. The <a href="https://github.com/scp-data/scp-api">SCP Data API</a> publishes the bulk snapshot used by the importer.</p></section>
+  </section>
+</Shell>

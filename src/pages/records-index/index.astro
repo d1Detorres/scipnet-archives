@@ -1,0 +1,9 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import {articles,series,linkFor} from '../../lib/data';
+---
+<Shell title="Complete numerical index">
+<PageTitle eyebrow="Anomaly database" title="Numerical index" summary="Every dossier in the current archive snapshot, grouped by series."/>
+{series.map(n=><section class="panel entry-copy"><h2>Series {n}</h2><ul>{articles.filter(r=>r.series===n).map(r=><li><a href={linkFor(r)}>{r.id} · {r.title}</a></li>)}</ul></section>)}
+</Shell>

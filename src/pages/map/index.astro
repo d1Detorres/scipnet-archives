@@ -1,0 +1,22 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import WorldPreview from '../../components/WorldPreview.astro';
+import {facilities,linkFor} from '../../lib/data';
+const regions=[...new Set(facilities.map(f=>f.location?.region).filter(Boolean))];
+const types=[...new Set(facilities.map(f=>f.location?.type).filter(Boolean))];
+---
+<Shell title="Global containment map">
+  <PageTitle eyebrow="Containment network" title="Global containment map" summary="Explore fictional Foundation sites. Markers represent approximate places identified in source lore. Unplotted sites remain available in the list."/>
+  <form class="controls" data-map-filters><label>Find a site<input name="q" type="search" placeholder="Site name or place"/></label><label>Region<select name="region"><option value="">All regions</option>{regions.map(r=><option>{r}</option>)}</select></label><label>Facility type<select name="type"><option value="">All facility types</option>{types.map(t=><option>{t}</option>)}</select></label></form>
+  <div class="map-layout">
+    <section aria-label="Facility map">
+      <div class="map-frame"><WorldPreview locations={facilities} full/><div class="map-controls"><button type="button" class="button" data-map-zoom="1" aria-label="Zoom in">+</button><button type="button" class="button" data-map-zoom="-1" aria-label="Zoom out">−</button><button type="button" class="button" data-map-reset>Reset</button></div></div>
+      <p class="map-legend">Made with Natural Earth. Use the arrow keys while focused on the map to pan. Use the facility list to open unplotted sites.</p>
+    </section>
+    <div><section class="panel"><div class="panel-head"><div><div class="eyebrow">FACILITY DIRECTORY</div><h2>Sites</h2></div></div>
+      <ul class="map-list" data-map-list>{facilities.map(f=><li><a class="button" href={linkFor(f)}>{f.title}</a></li>)}</ul>
+    </section><section class="panel entry-copy related" data-map-detail aria-label="Selected facility"><p>Select a site for its dossier and documented links.</p></section></div>
+  </div>
+  <script>import '../../client/map.mjs';</script>
+</Shell>

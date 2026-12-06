@@ -1,0 +1,27 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+---
+<Shell title="My workspace" noIndex>
+  <PageTitle eyebrow="This browser" title="My workspace" summary="Manage bookmarks, collections, reading activity, and preferences. Everything here is stored in your browser."/>
+  <section class="panel workspace-settings">
+    <h2>Appearance and transfer</h2>
+    <form class="controls" data-workspace-settings>
+      <label>Theme<select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label>Document mode<select name="mode"><option value="archive">Archive</option><option value="reading">Reading</option><option value="immersive">Immersive</option></select></label>
+      <label>Text size<input type="number" name="font" min="13" max="28"/></label>
+      <label>Motion<select name="motion"><option value="system">System preference</option><option value="reduce">Reduce motion</option></select></label>
+      <label>Fictional clearance<select name="clearance">{Array.from({length:5},(_,i)=><option value={i+1}>Level {i+1}</option>)}</select></label>
+    </form>
+    <div class="article-tools"><button class="button" type="button" data-export>Export preferences</button><button class="button" type="button" data-open-import>Import preferences</button></div>
+    <p class="fine" data-workspace-status role="status"></p>
+    <dialog data-import-dialog aria-labelledby="import-title"><h2 id="import-title">Import a workspace export</h2><p>Import replaces this browser’s current workspace. Export a backup first if you want to keep it.</p><form data-import-form><label class="field">Workspace JSON file<input type="file" accept=".json,application/json" required/></label><div class="article-tools"><button class="button primary">Replace workspace</button><button type="button" class="button" data-cancel-import>Cancel</button></div><p class="fine" data-import-status role="status"></p></form></dialog>
+  </section>
+  <div class="workspace-grid">
+    <section class="panel"><h2>Bookmarks</h2><ul data-bookmarks></ul></section>
+    <section class="panel"><h2>Reading history</h2><ul data-history></ul><button class="button" type="button" data-clear-history>Clear history</button></section>
+    <section class="panel"><h2>Saved searches</h2><ul data-saved-searches></ul></section>
+    <section class="panel"><h2>Collections</h2><form class="controls" data-collection-form><label>Collection name<input name="name" required maxlength="64"/></label><button class="button">Create</button></form><div data-collections></div></section>
+  </div>
+  <script>import '../../client/workspace.mjs';</script>
+</Shell>

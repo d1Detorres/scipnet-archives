@@ -1,0 +1,5 @@
+---
+import {classLabel} from '../lib/data';
+const {value}=Astro.props;
+---
+<span class:list={['class-badge','class-'+value]}><i></i>{classLabel(value)}</span>

@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import {url, base} from '../lib/data';
+const {title,description='Explore a curated, attributed archive of SCP Foundation fiction.',noIndex=false} = Astro.props;
+const current = Astro.url.pathname;
+const canonical = new URL(current,Astro.site);
+const sections = [
+  {name:'Operations',entries:[['Overview','','home'],['Anomaly Database','database/','database'],['Search Archives','search/','search']]},
+  {name:'Foundation',entries:[['Facilities','directory/?kind=Facilities','building'],['Personnel','directory/?kind=Personnel','people'],['Mobile Task Forces','directory/?kind=Task+Forces','shield'],['Groups of Interest','directory/?kind=Groups+of+Interest','network'],['Departments','directory/?kind=Departments','layers'],['Incident Archives','directory/?kind=Incidents','alert'],['Tales & Canons','directory/?kind=Tales','book']]},
+  {name:'Systems',entries:[['Containment Map','map/','globe'],['Relationship Explorer','relationships/','network'],['SCiPNET Terminal','terminal/','terminal'],['My Workspace','workspace/','bookmark']]},
+] as const;
+---
+<!doctype html>
+<html lang="en" data-base={base}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#111315" />
+  {noIndex && <meta name="robots" content="noindex,follow" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title+' · SCiPNET Archives'} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical.href} />
+  <meta property="og:image" content={new URL(url('media/corridor.webp'),Astro.site).href} />
+  <link rel="canonical" href={canonical.href} />
+  <link rel="icon" href={url('media/foundation-logo.png')} />
+  <title>{title} · SCiPNET Archives</title>
+  <script is:inline>
+    try {
+      const saved = JSON.parse(localStorage.getItem('scipnet.workspace.v1'));
+      if (saved?.theme === 'light') document.documentElement.dataset.theme = 'light';
+      if (saved?.motion === 'reduce') document.documentElement.dataset.motion = 'reduce';
+    } catch {}
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="topbar" data-pagefind-ignore>
+    <button class="icon-button mobile-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><Icon name="menu" size={23}/></button>
+    <a class="wordmark" href={url()} aria-label="SCiPNET Archives home">
+      <span class="brand-emblem"><img src={url('media/foundation-logo.png')} width="37" height="37" alt="" /></span>
+      <span><b>SCiPNET<span> ARCHIVES</span></b><small>SCP FOUNDATION DATABASE</small></span>
+    </a>
+    <div class="header-tools">
+      <button class="header-search" type="button" aria-label="Open global search" data-open-search><Icon name="search" size={16}/><span>Search archives</span><kbd>Ctrl K</kbd></button>
+      <button type="button" class="icon-button theme-toggle" aria-label="Switch color theme" title="Switch color theme" data-theme-toggle><Icon name="sun" size={20}/></button>
+      <span class="header-status"><i></i> NETWORK ONLINE</span>
+    </div>
+  </header>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" data-pagefind-ignore>
+      <nav aria-label="Archives">
+        {sections.map(group=><div class="nav-group">
+          <p>{group.name}</p>
+          {group.entries.map(([label,path,icon])=>{
+            const active = !path.includes('?') && (current===url(path) || (path==='database/' && current.startsWith(url('dossier/'))));
+            return <a class:list={{active}} aria-current={active?'page':undefined} href={url(path)}><Icon name={icon} size={17}/>{label}</a>;
+          })}
+        </div>)}
+      </nav>
+      <a class="sidebar-license" href={url('licensing/')}><Icon name="file" size={15}/> About & licensing</a>
+    </aside>
+    <div class="main-column">
+      <main id="main"><slot /></main>
+      <footer class="footer" data-pagefind-ignore>
+        <span><b>SCiPNET Archives</b> · Unofficial SCP Foundation fan project</span>
+        <span><a href={url('licensing/')}>Licensing</a> <a href={url('credits/')}>Credits</a> <a href="https://scp-wiki.wikidot.com/">Original SCP Wiki</a></span>
+      </footer>
+    </div>
+  </div>
+  <dialog id="global-search" aria-labelledby="global-title" data-pagefind-ignore>
+    <div class="dialog-top"><h2 id="global-title">Search the archives</h2><button type="button" class="icon-button" aria-label="Close search" data-close-search><Icon name="close"/></button></div>
+    <form action={url('search/')} method="get" class="search-form"><input name="q" data-quick-input type="search" placeholder="SCP number, designation, or keyword" aria-label="Search the archives" autocomplete="off"/><button class="button primary">Search</button></form>
+    <p class="fine" data-quick-status role="status">Enter two or more characters for suggestions.</p>
+    <ul class="suggestions" aria-label="Search suggestions"></ul>
+  </dialog>
+  <script>import '../client/shell.mjs';</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import {entities,linkFor,url} from '../../lib/data';
+const kinds=[...new Set(entities.map(e=>e.kind))];
+---
+<Shell title="Foundation directory">
+  <PageTitle eyebrow="Reference index" title="Foundation directory" summary="Explore documented characters, sites, organizations and stories. Entries cite the original SCP Wiki and may belong to different continuities."/>
+  <form class="controls" data-browser="directory">
+    <label>Find an entry<input type="search" name="q" placeholder="Title, designation, or keyword"/></label>
+    <label>Directory<select name="kind"><option value="">All directories</option>{kinds.map(kind=><option value={kind}>{kind}</option>)}</select></label>
+  </form>
+  <div class="group-index">{kinds.map(kind=><a href={url('directory/?kind='+encodeURIComponent(kind))}>{kind} <b>{entities.filter(e=>e.kind===kind).length}</b></a>)}</div>
+  <p data-list-status class="result-status" role="status">{entities.length} entries</p>
+  <div class="cards" data-list-output>{entities.map(e=><a class="entry-card" href={linkFor(e)}><span class="mono">{e.id} · {e.kind}</span><h2>{e.title}</h2><p>{e.summary}</p></a>)}</div>
+  <div class="pagination" data-list-pagination hidden><button type="button" class="button" data-previous>Previous</button><span data-page-label></span><button type="button" class="button" data-next>Next</button></div>
+  <script>import '../../client/browse.mjs';</script>
+</Shell>

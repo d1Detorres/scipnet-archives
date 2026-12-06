@@ -1,0 +1,22 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import {classes,entities,tags,classLabel,url} from '../../lib/data';
+---
+<Shell title="Search archives" noIndex>
+  <PageTitle eyebrow="Archive query" title="Search archives" summary="Search article text, SCP designations, authors, tags, and Foundation directory records."/>
+  <form class="controls" data-search-form role="search">
+    <label>Query<input name="q" type="search" placeholder="SCP-087, staircase, or Zaeyde" autocomplete="off"/></label>
+    <label>Record type<select name="kind"><option value="">All records</option>{['Anomalies',...new Set(entities.map(row=>row.kind))].map(k=><option>{k}</option>)}</select></label>
+    <label>Object class<select name="class"><option value="">All classes</option>{classes.map(c=><option value={c}>{classLabel(c)}</option>)}</select></label>
+    <label>Tag<select name="tag"><option value="">All tags</option>{tags.map(t=><option>{t}</option>)}</select></label>
+    <label>Sort<select name="sort"><option value="relevance">Relevance</option><option value="latest">Latest revision</option></select></label>
+    <button class="button primary">Search</button>
+    <button type="button" class="button" data-save-search>Save filters</button>
+  </form>
+  <p class="result-status" role="status" data-search-status>Enter a term or choose a filter.</p>
+  <ul class="search-results" data-search-output></ul>
+  <div class="pagination" data-search-pages hidden><button type="button" class="button" data-search-prev>Previous</button><span data-search-page></span><button type="button" class="button" data-search-next>Next</button></div>
+  <noscript><p>Search requires JavaScript. Browse the <a href={url('records-index/')}>static dossier index</a> or the <a href={url('directory/')}>Foundation directory</a>.</p></noscript>
+  <script>import '../../client/search.mjs';</script>
+</Shell>

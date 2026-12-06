@@ -1,0 +1,27 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import ClassBadge from '../../components/ClassBadge.astro';
+import {articles,classes,series,tags,url,linkFor,classLabel,date} from '../../lib/data';
+---
+<Shell title="Anomaly database">
+  <PageTitle eyebrow="Records & containment" title="Anomaly database" summary={'Browse '+articles.length+' attributed dossiers across '+series.length+' SCP series.'}/>
+  <form class="controls" data-browser="articles">
+    <label>Find a dossier<input type="search" name="q" placeholder="SCP number, title, or author"/></label>
+    <label>Browse by<select name="mode"><option value="table">Compact table</option><option value="cards">Dossier cards</option><option value="numerical">Numerical index</option><option value="series">Series</option><option value="classes">Classification</option><option value="tags">Tags</option><option value="updated">Recently updated</option></select></label>
+    <label>Class<select name="class"><option value="">All classes</option>{classes.map(c=><option value={c}>{classLabel(c)}</option>)}</select></label>
+    <label>Series<select name="series"><option value="">All series</option>{series.map(n=><option value={n}>Series {n}</option>)}</select></label>
+    <label>Tag<select name="tag"><option value="">All tags</option>{tags.map(tag=><option value={tag}>{tag}</option>)}</select></label>
+    <button class="button" type="button" data-random data-fallback={linkFor(articles[0])}>Random record</button>
+  </form>
+  <div data-groups class="group-index" hidden></div>
+  <p class="result-status" data-list-status role="status">{articles.length} records</p>
+  <div data-list-output class="panel table-wrap">
+    <table class="record-table"><thead><tr><th scope="col">Record</th><th scope="col">Designation</th><th scope="col">Class</th><th scope="col">Revised</th></tr></thead><tbody>
+    {articles.slice(0,20).map(r=><tr><td><a href={linkFor(r)}>{r.id}</a></td><td>{r.title}</td><td><ClassBadge value={r.classification}/></td><td class="table-date">{date(r.updated)}</td></tr>)}
+    </tbody></table>
+  </div>
+  <div class="pagination" data-list-pagination hidden><button type="button" class="button" data-previous>Previous</button><span data-page-label></span><button type="button" class="button" data-next>Next</button></div>
+  <noscript><p>JavaScript enables filtering and pagination. The <a href={url('records-index/')}>complete static index</a> lists all dossiers.</p></noscript>
+  <script>import '../../client/browse.mjs';</script>
+</Shell>

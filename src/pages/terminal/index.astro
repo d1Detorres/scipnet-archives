@@ -1,0 +1,14 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+---
+<Shell title="SCiPNET terminal">
+  <PageTitle eyebrow="Fictional interface" title="SCiPNET terminal" summary="Query the same public archive through a command line. Clearance changes the roleplay display."/>
+  <section class="terminal" aria-label="SCiPNET terminal">
+    <div class="terminal-log" role="log" aria-live="polite" aria-label="Terminal output"><p>SCiPNET Archive Interface
+Network status · Online
+Enter HELP for available commands.</p></div>
+    <form data-terminal><label for="command">scipnet$</label><input id="command" name="command" placeholder="HELP" autocomplete="off" spellcheck="false" required/><button class="button" type="submit">Run</button></form>
+  </section>
+  <script>import '../../client/terminal.mjs';</script>
+</Shell>

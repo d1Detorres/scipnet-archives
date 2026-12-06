@@ -1,0 +1,55 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Icon from '../../components/Icon.astro';
+import ClassBadge from '../../components/ClassBadge.astro';
+import {articles,entities,bySlug,linkFor,url,date} from '../../lib/data';
+export function getStaticPaths() { return articles.map((r,index)=>({params:{slug:r.slug},props:{r,index}})); }
+const {r,index} = Astro.props;
+const body = r.html.replace(/href="[^"]*"(?=[^>]*data-dossier="([^"]+)")/g, (match, slug: string) => bySlug.has(slug) ? 'href="'+linkFor(bySlug.get(slug)!)+'"' : match);
+const related = [...new Set([...r.links,...entities.filter(e=>e.links.some(l=>l.to===r.slug)).map(e=>e.slug)])].map(s=>bySlug.get(s)).filter(x=>x!==undefined);
+const prev=articles[index-1], next=articles[index+1];
+const hasExhibit=r.id==='SCP-085';
+---
+<Shell title={r.id+' · '+r.title} description={r.excerpt||r.title+' by '+r.authors.join(', ')} noIndex>
+  <div aria-hidden="true" class="progress"><span></span></div>
+  <div class="breadcrumb"><a href={url('database/')}>ANOMALY DATABASE</a><span>/</span><b>{r.id}</b></div>
+  <div data-pagefind-body data-dossier={r.slug} data-dossier-id={r.id} data-dossier-title={r.title}>
+    <header class="article-head">
+      <div class="eyebrow">FOUNDATION DOSSIER · SERIES {r.series}</div>
+      <h1 data-pagefind-meta="title" data-pagefind-weight="10">{r.id} <span class="sr-only">{r.title}</span></h1>
+      <p class="designation" data-pagefind-weight="8">{r.title}</p>
+      <span data-pagefind-filter={'Class:'+r.classification}><ClassBadge value={r.classification}/></span>
+      <span data-pagefind-filter="Kind:Anomalies"></span>
+      {r.containment&&<span class="tag">Containment · {r.containment}</span>} {r.disruption&&<span class="tag">Disruption · {r.disruption}</span>} {r.risk&&<span class="tag">Risk · {r.risk}</span>}
+      <div class="article-meta"><span data-pagefind-weight="3">By {r.authors.join(', ')}</span><span>Published <time datetime={date(r.published)}>{date(r.published)}</time></span><span>Revised <time data-pagefind-sort={'date:'+date(r.updated)} datetime={date(r.updated)}>{date(r.updated)}</time></span></div>
+      <p class="credit-block" data-pagefind-ignore>Originally published on the <a href={r.source}>SCP Wiki</a> · <a href={r.license}>CC BY-SA 3.0</a>. HTML adapted for this archive.</p>
+      {r.aliases.length>0&&<p class="credit-block">Also indexed as {r.aliases.join(', ')}</p>}
+    </header>
+    <div class="article-tools" data-pagefind-ignore>
+      <button type="button" class="button" data-bookmark aria-pressed="false"><Icon name="bookmark" size={16}/><span>Bookmark</span></button>
+      <button type="button" class="button" data-reading aria-pressed="false">Reading mode</button>
+      <button type="button" class="button" data-immersive aria-pressed="false">Immersive mode</button>
+      <button type="button" class="button" data-text="-1" aria-label="Decrease text size">A−</button>
+      <button type="button" class="button" data-text="1" aria-label="Increase text size">A+</button>
+      <button type="button" class="button" data-copy>Copy link</button>
+      <button type="button" class="button" data-print>Print</button>
+      <button type="button" class="button" data-resume hidden>Resume reading</button>
+      <span role="status" class="fine" data-article-status></span>
+    </div>
+    {(r.omitted.media>0||r.omitted.interactive>0)&&<p class="source-note" data-pagefind-ignore>Archive edition. Some original media, styles, or interactive elements may appear differently or be omitted. <a href={r.source}>Open the original presentation</a>.</p>}
+    <div class="article-grid" id="document">
+      {r.headings.length>0&&<nav class="contents" aria-label="Contents" data-pagefind-ignore><h2>Contents</h2><ul>{r.headings.map(h=><li><a href={'#'+h.id}>{h.label}</a></li>)}</ul></nav>}
+      <article class="prose" aria-label={'Original '+r.id+' text'}>
+        {hasExhibit&&<figure class="exhibit"><img src={url('media/scp-085-cassy.webp')} alt="Cassy, a hand-drawn figure on paper" loading="lazy" width="400" height="391"/><figcaption>Cassy, by Yubi Shines · <a href="https://scp-wiki.wdfiles.com/local--files/scp-085/scp085-03.png">Original exhibit</a> · <a href={r.license}>CC BY-SA 3.0</a></figcaption></figure>}
+        <Fragment set:html={body} />
+      </article>
+    </div>
+    <div class="tag-row">{r.tags.map(tag=><a data-pagefind-filter={'Tag:'+tag} href={url('database/?tag='+encodeURIComponent(tag))}>{tag}</a>)}</div>
+  </div>
+  {related.length>0&&<section class="panel entry-copy related"><h2>Related records</h2><ul>{related.map(e=><li><a href={linkFor(e)}>{e.id} · {e.title}</a></li>)}</ul><a href={url('relationships/?record='+r.slug)}>Explore these relationships</a></section>}
+  <nav class="article-navigation" aria-label="Adjacent dossiers">
+    {prev&&<a class="button" href={linkFor(prev)}>Previous · {prev.id}</a>}
+    {next&&<a class="button" href={linkFor(next)}>Next · {next.id}</a>}
+  </nav>
+  <script>import '../../client/dossier.mjs';</script>
+</Shell>

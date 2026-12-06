@@ -1,0 +1,20 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import {url} from '../../lib/data';
+---
+<Shell title="Licensing and project information">
+  <PageTitle eyebrow="Project information" title="Licensing" summary="SCiPNET Archives is an unofficial fan project based on the collaborative fiction of the SCP Wiki."/>
+  <section class="panel entry-copy">
+    <h2>Fiction and article text</h2>
+    <p>SCP Foundation fiction and SCP-derived material on this site are licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0 Unported</a>. Each dossier names the credited authors, identifies its source, and describes that it is an adapted HTML edition.</p>
+    <p>The archive reformats headings, links, tabs and collapsibles for static reading. Some media and source-specific presentation are omitted. The source link leads to the original article and its license box. The archive imports a reviewed selection from the <a href="https://scp-data.tedivm.com/">SCP Data API</a>.</p>
+    <p>For reuse, credit the original author and work, link to the original article and the license, describe any changes, and distribute SCP-derived adaptations under the same terms. See the <a href="https://scp-wiki.wikidot.com/licensing-guide">SCP Wiki licensing guide</a>.</p>
+    <h2>Images, maps, and fonts</h2>
+    <p>The original SCP-173 photograph is excluded. Imported article media requires an individual provenance and license entry. See the <a href={url('credits/')}>credits and asset register</a> for included media.</p>
+    <h2>Source code</h2>
+    <p>The original application code is available under the MIT License. Third-party software, typefaces, and SCP content carry their own licenses.</p>
+    <h2>Corrections</h2>
+    <p>Report attribution errors or ask about an asset through the <a href="https://github.com/d1Detorres/scipnet-archives/issues">project issue tracker</a>. Include the dossier or asset and its source.</p>
+  </section>
+</Shell>

@@ -1,0 +1,23 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import {entities,bySlug,linkFor,url} from '../../lib/data';
+export function getStaticPaths() {return entities.map(e=>({params:{slug:e.slug},props:{e}}));}
+const {e}=Astro.props;
+const incoming=entities.flatMap(item=>item.links.filter(l=>l.to===e.slug).map(l=>({to:item.slug,evidence:l.evidence})));
+const references=[...e.links,...incoming].filter((l,i,all)=>all.findIndex(k=>k.to===l.to)===i);
+---
+<Shell title={e.title} description={e.summary}>
+  <div class="breadcrumb"><a href={url('directory/?kind='+encodeURIComponent(e.kind))}>FOUNDATION DIRECTORY</a><span>/</span><b>{e.kind}</b></div>
+  <div data-pagefind-body>
+    <span data-pagefind-filter={'Kind:'+e.kind} data-pagefind-sort="date:0001-01-01"></span>
+    <PageTitle eyebrow={e.id} title={e.title} summary={e.summary}/>
+    <section class="panel entry-copy">
+      <h2>Source record</h2>
+      <p><a href={e.source}>Read the SCP Wiki source</a>. This directory entry summarizes collaborative fiction. The source identifies the original work and its contributors.</p>
+      {e.location&&<><h2>Location</h2><p>{e.location.label} · {e.location.precision} · {e.location.type}</p><p><a href={url('map/?site='+e.slug)}>Find in containment map</a></p></>}
+      {e.kind==='Canons'&&<p>See the source hub for the author-curated sequence. Other SCP works may use different continuities.</p>}
+    </section>
+  </div>
+  {references.length>0&&<section class="panel entry-copy related"><h2>Documented links</h2><ul>{references.map(l=>{const record=bySlug.get(l.to);return record&&<li><a href={linkFor(record)}>{record.title}</a> · <a href={l.evidence}>Source evidence</a></li>})}</ul><p><a href={url('relationships/?record='+e.slug)}>Open relationship explorer</a></p></section>}
+</Shell>

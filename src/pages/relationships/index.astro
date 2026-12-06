@@ -1,0 +1,19 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import {catalog} from '../../lib/data';
+const kinds=[...new Set(catalog.map(r=>r.kind))];
+---
+<Shell title="Relationship explorer">
+  <PageTitle eyebrow="Cross-reference index" title="Relationship explorer" summary="Follow links from source documents and documented references. A connection can cross continuities."/>
+  <form class="controls" data-graph-controls>
+    <label>Center record<select name="record">{catalog.map(r=><option value={r.slug} selected={r.slug==='scp-055'}>{r.id} · {r.title}</option>)}</select></label>
+    <label>Connected record type<select name="kind"><option value="">All record types</option>{kinds.map(k=><option>{k}</option>)}</select></label>
+    <button class="button" type="button" data-graph-zoom="1">Zoom in</button><button class="button" type="button" data-graph-zoom="-1">Zoom out</button><button class="button" type="button" data-graph-reset>Reset view</button>
+  </form>
+  <div class="graph-layout">
+    <div class="graph-frame"><svg viewBox="0 0 740 440" aria-label="Graph of connected records"><g></g></svg></div>
+    <section class="panel entry-copy" data-graph-detail aria-label="Connected records"><p class="result-status" role="status">Loading relationships…</p></section>
+  </div>
+  <script>import '../../client/graph.mjs';</script>
+</Shell>

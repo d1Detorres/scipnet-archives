@@ -1,0 +1,85 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Icon from '../components/Icon.astro';
+import ClassBadge from '../components/ClassBadge.astro';
+import WorldPreview from '../components/WorldPreview.astro';
+import {articles,entities,facilities,recentlyUpdated,series,classes,url,date,classLabel,linkFor} from '../lib/data';
+const past = recentlyUpdated.slice(0,5);
+const added = [...articles].sort((a,b)=>b.published.localeCompare(a.published)).slice(0,5);
+const featured = articles.find(a=>a.id==='SCP-087') || articles[0];
+const counts = classes.map(name=>({name,total:articles.filter(a=>a.classification===name).length})).sort((a,b)=>b.total-a.total);
+const daily = articles.filter(a=>['SCP-087','SCP-055','SCP-914','SCP-999','SCP-3008','SCP-2000','SCP-5000'].includes(a.id)).map(a=>({id:a.id,title:a.title,excerpt:a.excerpt,classification:classLabel(a.classification),className:a.classification,href:linkFor(a)}));
+const shortcuts = [['Facilities','building'],['Personnel','people'],['Task Forces','shield'],['Groups of Interest','network'],['Departments','layers'],['Incidents','alert'],['Tales','book'],['Canons','book']] as const;
+const evidence = entities.filter(e=>e.kind==='Incidents').slice(0,3);
+---
+<Shell title="Operations overview" description="Search the anomaly database, browse SCP dossiers, and explore the fictional Foundation’s containment network.">
+  <div class="breadcrumb"><span>OPERATIONS</span><span>/</span><b>ARCHIVES OVERVIEW</b></div>
+  <section class="hero">
+    <img class="hero-photo" src={url('media/corridor.webp')} fetchpriority="high" decoding="async" width="1440" height="960" alt="" />
+    <div class="hero-content">
+      <div class="eyebrow hero-kicker"><i></i> FOUNDATION INTELLIGENCE NETWORK</div>
+      <h1>SCiPNET <span>Archives</span></h1>
+      <p>A field reference for the anomalous. Search SCP dossiers and explore the fictional Foundation’s containment network.</p>
+      <form class="hero-search" action={url('search/')} method="get">
+        <Icon name="search" size={20}/><input type="search" name="q" placeholder="Search by SCP number, title, or keyword" aria-label="Search SCP records" autocomplete="off" required/>
+        <button class="button primary">Search</button>
+      </form>
+      <div class="hero-actions"><a href={url('database/')}><Icon name="database" size={15}/> Browse database</a><button type="button" data-random data-fallback={linkFor(featured)}><Icon name="shuffle" size={16}/> Random anomaly</button></div>
+    </div>
+    <p class="hero-stamp">SECURE. CONTAIN. PROTECT.</p>
+  </section>
+  <section class="stats" aria-label="Archive statistics">
+    <a href={url('database/')}><span class="stat-icon"><Icon name="database"/></span><span><small>ANOMALY RECORDS</small><strong>{articles.length.toLocaleString('en')}</strong></span></a>
+    <a href={url('database/?mode=series')}><span class="stat-icon"><Icon name="layers"/></span><span><small>SERIES INDEXED</small><strong>{series.length}</strong></span></a>
+    <a href={url('directory/?kind=Facilities')}><span class="stat-icon"><Icon name="building"/></span><span><small>FACILITY DOSSIERS</small><strong>{facilities.length}</strong></span></a>
+    <a href={url('directory/')}><span class="stat-icon"><Icon name="file"/></span><span><small>DIRECTORY ENTRIES</small><strong>{entities.length}</strong></span></a>
+  </section>
+  <div class="dashboard-pair">
+    <section class="panel records-panel">
+      <div class="panel-head"><div><div class="eyebrow">ANOMALY DATABASE</div><h2>Recent records</h2></div><a class="quiet-link" href={url('database/?mode=updated')}>View database <Icon name="arrow" size={14}/></a></div>
+      <div class="mini-tabs"><button type="button" aria-pressed="true" data-recents="updated">Updated</button><button type="button" aria-pressed="false" data-recents="added">First published</button></div>
+      {[{key:'updated',records:past},{key:'added',records:added}].map(({key,records})=><div class="table-wrap" data-recents-list={key} hidden={key==='added'}><table class="record-table">
+        <thead><tr><th scope="col">Record</th><th scope="col">Designation</th><th scope="col">Class</th><th scope="col">{key==='updated'?'Revised':'Published'}</th></tr></thead>
+        <tbody>{records.map(record=><tr><td><a href={linkFor(record)}>{record.id}</a></td><td>{record.title}</td><td><ClassBadge value={record.classification}/></td><td class="table-date">{date(key==='updated'?record.updated:record.published)}</td></tr>)}</tbody>
+      </table></div>)}
+    </section>
+    <section class="panel featured-panel">
+      <div class="panel-head"><div><div class="eyebrow">DAILY BRIEFING</div><h2>Featured anomaly</h2></div><Icon name="file" size={21}/></div>
+      <a class="feature-art" data-feature-link href={linkFor(featured)} aria-label="Read the featured dossier">
+        <span class="feature-target" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="feature-detail"><span class="mono" data-feature-id>{featured.id}</span><strong data-feature-title>{featured.title}</strong></div>
+        <div data-feature-class><ClassBadge value={featured.classification}/></div>
+      </a>
+      <p class="feature-excerpt" data-feature-excerpt>{featured.excerpt}</p>
+      <a href={linkFor(featured)} class="feature-link" data-feature-link>Read dossier <Icon name="arrow" size={15}/></a>
+    </section>
+  </div>
+  <div class="dashboard-pair second-pair">
+    <section class="panel map-panel">
+      <div class="panel-head"><div><div class="eyebrow">FACILITIES</div><h2>Global containment network</h2></div><a href={url('map/')} class="quiet-link">Open map <Icon name="arrow" size={14}/></a></div>
+      <a class="map-art" href={url('map/')}><WorldPreview locations={facilities}/></a>
+      <div class="map-foot"><span><i></i> Approximate site location</span><a href={url('directory/?kind=Facilities')}>Facility directory</a></div>
+    </section>
+    <section class="panel"><div class="panel-head"><div><div class="eyebrow">CONTAINMENT PROFILE</div><h2>Classification distribution</h2></div><Icon name="layers" size={21}/></div>
+      <div class="class-list">{counts.map(({name,total})=><a href={url('database/?class='+encodeURIComponent(name))}><ClassBadge value={name}/><span class="bar"><i style={'--share:'+(100*total/articles.length)+'%'}></i></span><b>{total}</b></a>)}</div>
+    </section>
+  </div>
+  <div class="dashboard-pair">
+    <section class="panel"><div class="panel-head"><div><div class="eyebrow">REFERENCE INDEX</div><h2>Foundation directories</h2></div><a class="quiet-link" href={url('directory/')}>All directories <Icon name="arrow" size={14}/></a></div>
+      <div class="shortcut-grid">{shortcuts.map(([name,icon])=><a href={url('directory/?kind='+encodeURIComponent(name))}><Icon name={icon}/><span>{name}</span><small>{entities.filter(e=>e.kind===name).length}</small></a>)}</div>
+    </section>
+    <section class="panel"><div class="panel-head"><div><div class="eyebrow">EVENT RECORDS</div><h2>Incident archive</h2></div><a class="quiet-link" href={url('directory/?kind=Incidents')}>All incidents <Icon name="arrow" size={14}/></a></div>
+      <ul class="panel-list">{evidence.map(e=><li><a href={linkFor(e)}>{e.title}</a><p>{e.summary}</p></li>)}</ul>
+    </section>
+  </div>
+  <div class="dashboard-pair">
+    <section class="panel"><div class="panel-head"><div><div class="eyebrow">THIS BROWSER</div><h2>My workspace</h2></div><a class="quiet-link" href={url('workspace/')}>Open workspace <Icon name="arrow" size={14}/></a></div>
+      <div class="local-preview"><div><h3>Recent activity</h3><ul data-local-preview="history"><li>No recently opened dossiers.</li></ul></div><div><h3>Bookmarks</h3><ul data-local-preview="bookmarks"><li>No bookmarked dossiers.</li></ul></div></div>
+    </section>
+    <section class="panel"><div class="panel-head"><div><div class="eyebrow">NETWORK BULLETIN</div><h2>Archive notices</h2></div><Icon name="shield" size={21}/></div>
+      <ul class="panel-list"><li><b>Public reference access</b><p>All dossiers are available without an account. Operational indicators and clearance labels are part of the fiction.</p></li><li><b>Curated snapshot</b><p>Coverage reflects the current imported collection. Each dossier credits its original author and links to the source.</p></li></ul>
+    </section>
+  </div>
+  <script is:inline type="application/json" id="daily-records" set:html={JSON.stringify(daily).replace(/</g,'\\u003c')}></script>
+  <script>import '../client/home.mjs';</script>
+</Shell>

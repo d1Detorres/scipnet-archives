@@ -1,0 +1,21 @@
+---
+import {readFileSync} from 'node:fs';
+import type {Location} from '../lib/data';
+const {locations, full=false} = Astro.props as {locations:{slug:string;title:string;location?:Location}[];full?:boolean};
+const world: {features:{geometry:{type:string;coordinates:number[][][]|number[][][][]}}[]} = JSON.parse(readFileSync('public/media/world.geojson','utf8'));
+const width=720, height=340;
+const project=(lon:number,lat:number)=>[(lon+180)/360*width,(83-lat)/153*height];
+const land=world.features.flatMap(({geometry})=>geometry.type==='Polygon'?[geometry.coordinates as number[][][]]:geometry.coordinates as number[][][][]);
+const d=land.map(poly=>poly.map(ring=>ring.map(([lon,lat],i)=>(i===0?'M':'L')+project(lon,lat).map(n=>n.toFixed(1)).join(' ')).join('')+'Z').join(' ')).join(' ');
+---
+<svg viewBox="0 0 720 340" class="world" role={full?'group':'img'} aria-label="World map of fictional sites with approximate locations">
+  <defs><pattern id={full?'map-grid':'preview-grid'} width="31" height="31" patternUnits="userSpaceOnUse"><path d="M0 31V0h31" fill="none" stroke="currentColor" stroke-opacity=".23"/></pattern></defs>
+  <rect width="720" height="340" fill={'url(#'+(full?'map-grid':'preview-grid')+')'}/>
+  <g class="world-layer">
+    <path class="world-land" d={d} fill-rule="evenodd"/>
+    {locations.filter(s=>s.location?.longitude!==undefined && s.location?.latitude!==undefined).map(({slug,title,location})=>{
+      const [x,y]=project(location!.longitude!,location!.latitude!);
+      return full? <g class="marker" role="button" tabindex="0" aria-label={title} data-marker={slug} transform={'translate('+x+' '+y+')'}><circle r="9"/><circle r="3"/><title>{title}</title></g> : <g class="marker" transform={'translate('+x+' '+y+')'}><circle r="7"/><circle r="2.6"/></g>;
+    })}
+  </g>
+</svg>
