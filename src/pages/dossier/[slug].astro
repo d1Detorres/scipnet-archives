@@ -13,7 +13,7 @@ const schema = {'@context':'https://schema.org','@type':'CreativeWork',name:r.id
   author:r.authors.map(name=>({'@type':'Person',name})),isBasedOn:r.source,license:r.license,inLanguage:'en',
   datePublished:r.published?.slice(0,10)||undefined,dateModified:r.updated?.slice(0,10)||undefined};
 ---
-<Shell title={r.id+' · '+r.title} description={r.excerpt||r.title+' by '+r.authors.join(', ')} noIndex>
+<Shell title={r.id+' · '+r.title} description={r.excerpt||r.title+' by '+r.authors.join(', ')} noIndex preloadBody>
   <div aria-hidden="true" class="progress"><span></span></div>
   <div class="breadcrumb"><a href={url('database/')}>ANOMALY DATABASE</a><span>/</span><b>{r.id}</b></div>
   <div data-pagefind-body data-dossier={r.slug} data-dossier-id={r.id} data-dossier-title={r.title}>
@@ -28,7 +28,7 @@ const schema = {'@context':'https://schema.org','@type':'CreativeWork',name:r.id
       <p class="credit-block" data-pagefind-ignore>Originally published on the <a href={r.source}>SCP Wiki</a> · <a href={r.license}>CC BY-SA 3.0</a>. HTML adapted for this archive.</p>
       {r.aliases.length>0&&<p class="credit-block">Also indexed as {r.aliases.join(', ')}</p>}
     </header>
-    <div class="article-tools" data-pagefind-ignore>
+    <div class="article-tools dossier-tools" data-pagefind-ignore>
       <button type="button" class="button" data-bookmark aria-pressed="false"><Icon name="bookmark" size={16}/><span>Bookmark</span></button>
       <button type="button" class="button" data-reading aria-pressed="false">Reading mode</button>
       <button type="button" class="button" data-immersive aria-pressed="false">Immersive mode</button>

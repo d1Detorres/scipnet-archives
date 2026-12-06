@@ -8,6 +8,13 @@ test('dashboard renders and navigates',async({page},info)=>{
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto('./');
   await expect(page.getByRole('heading',{name:'SCiPNET Archives'})).toBeVisible();
+  const menu=page.getByRole('button',{name:'Open navigation'});
+  if(await menu.isVisible()){
+    await menu.click();
+    await expect(page.getByRole('navigation',{name:'Archives'})).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('navigation',{name:'Archives'})).toBeHidden();
+  }
   const hero=page.locator('.hero-photo');
   await expect.poll(()=>hero.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
