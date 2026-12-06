@@ -125,11 +125,13 @@ export function transform(raw, reviewed, included) {
     return text && text.length < 45 ? text : undefined;
   };
   const displayClass = raw.raw_content.match(/Object Class:\s*<\/(?:strong|b)>\s*([a-z][a-z -]{1,25})(?=\s*(?:<|$))/i)?.[1]?.trim();
-  const classification = displayClass && classes.has(displayClass.toLowerCase()) ? displayClass.toLowerCase() : tags.find(tag=>classes.has(tag)) || 'unclassified';
+  const containment = getAcs('.contain-class,.containment-class');
+  const namedClass = (displayClass || containment || '').toLowerCase();
+  const classification = classes.has(namedClass) ? namedClass : tags.find(tag=>classes.has(tag)) || 'unclassified';
   return recordSchema.parse({
     id: raw.scp, slug: raw.scp.toLowerCase(), number: raw.scp_number, title, authors, aliases,
     source: wiki+raw.link, license, series: Number(raw.series.match(/\d+/)?.[0]),
-    tags, classification, containment: getAcs('.containment-class'), disruption: getAcs('.disruption-class'), risk: getAcs('.risk-class'),
+    tags, classification, containment, disruption: getAcs('.disrupt-class,.disruption-class'), risk: getAcs('.risk-class'),
     ...body,
     published: raw.created_at || '', updated: raw.history?.at(-1)?.date || raw.created_at || '',
     digest: createHash('sha256').update(raw.raw_content).digest('hex'),

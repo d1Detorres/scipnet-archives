@@ -782,6 +782,8 @@
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "series": 3,
     "classification": "keter",
+    "containment": "keter",
+    "disruption": "keneq",
     "risk": "danger",
     "tags": [
       "cadaver",
@@ -1025,6 +1027,8 @@
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "series": 5,
     "classification": "keter",
+    "containment": "keter",
+    "disruption": "ekhi",
     "risk": "notice",
     "tags": [
       "4000",
@@ -1284,7 +1288,9 @@
     "source": "https://scp-wiki.wikidot.com/scp-7000",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "series": 8,
-    "classification": "euclid",
+    "classification": "keter",
+    "containment": "keter",
+    "disruption": "amida",
     "risk": "critical",
     "tags": [
       "7000",
@@ -1394,7 +1400,7 @@
     "id": "SCP-8000",
     "slug": "scp-8000",
     "number": 8000,
-    "title": "Seal of Approval",
+    "title": "The Seal of Approval",
     "authors": [
       "PlaguePJP"
     ],
@@ -1403,6 +1409,8 @@
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "series": 9,
     "classification": "safe",
+    "containment": "safe",
+    "disruption": "none",
     "risk": "none",
     "tags": [
       "8000",

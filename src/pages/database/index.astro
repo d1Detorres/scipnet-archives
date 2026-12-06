@@ -9,7 +9,7 @@ import {articles,classes,series,tags,url,linkFor,classLabel,date} from '../../li
   <form class="controls" data-browser="articles">
     <label>Find a dossier<input type="search" name="q" placeholder="SCP number, title, or author"/></label>
     <label>Browse by<select name="mode"><option value="table">Compact table</option><option value="cards">Dossier cards</option><option value="numerical">Numerical index</option><option value="series">Series</option><option value="classes">Classification</option><option value="tags">Tags</option><option value="updated">Recently updated</option></select></label>
-    <label>Class<select name="class"><option value="">All classes</option>{classes.map(c=><option value={c}>{classLabel(c)}</option>)}</select></label>
+    <label><span id="database-class">Class</span><select aria-labelledby="database-class" name="class"><option value="">All classes</option>{classes.map(c=><option value={c}>{classLabel(c)}</option>)}</select></label>
     <label>Series<select name="series"><option value="">All series</option>{series.map(n=><option value={n}>Series {n}</option>)}</select></label>
     <label>Tag<select name="tag"><option value="">All tags</option>{tags.map(tag=><option value={tag}>{tag}</option>)}</select></label>
     <button class="button" type="button" data-random data-fallback={linkFor(articles[0])}>Random record</button>

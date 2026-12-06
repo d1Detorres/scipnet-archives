@@ -133,6 +133,55 @@
     ]
   },
   {
+    "slug": "site-50",
+    "id": "SITE-50",
+    "title": "Site-50",
+    "kind": "Facilities",
+    "summary": "A Japanese archives and monitoring site that holds records from former anomalous organizations.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Chiyoda, Tokyo (ward reference)",
+      "region": "Asia",
+      "type": "Monitoring",
+      "precision": "Approximate",
+      "latitude": 35.69,
+      "longitude": 139.75
+    },
+    "links": []
+  },
+  {
+    "slug": "site-54",
+    "id": "SITE-54",
+    "title": "Integrated Containment Site-54",
+    "kind": "Facilities",
+    "summary": "A Leipzig installation specializing in anomalies that resist full containment.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Leipzig, Saxony (city reference)",
+      "region": "Europe",
+      "type": "Containment",
+      "precision": "Approximate",
+      "latitude": 51.34,
+      "longitude": 12.37
+    },
+    "links": []
+  },
+  {
+    "slug": "site-45",
+    "id": "SITE-45",
+    "title": "Research Site-45",
+    "kind": "Facilities",
+    "summary": "An offshore research installation in the Indian Ocean off Western Australia.",
+    "source": "https://scp-wiki.wikidot.com/secure-facilities-locations",
+    "location": {
+      "label": "Offshore Western Australia (region only)",
+      "region": "Oceania",
+      "type": "Research",
+      "precision": "Documented"
+    },
+    "links": []
+  },
+  {
     "slug": "marion-wheeler",
     "id": "PER-001",
     "title": "Marion Wheeler",
@@ -157,7 +206,16 @@
     "kind": "Personnel",
     "summary": "Foundation researcher profiled in the SCP Wiki’s collaborative character dossier.",
     "source": "https://scp-wiki.wikidot.com/personnel-and-character-dossier",
-    "links": []
+    "links": [
+      {
+        "to": "scp-2000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-2000"
+      },
+      {
+        "to": "scp-5000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-5000"
+      }
+    ]
   },
   {
     "slug": "maria-jones",
@@ -180,7 +238,12 @@
     "kind": "Task Forces",
     "summary": "A task force reporting directly to the O5 Council in the Mobile Task Forces directory.",
     "source": "https://scp-wiki.wikidot.com/task-forces",
-    "links": []
+    "links": [
+      {
+        "to": "scp-7000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-7000"
+      }
+    ]
   },
   {
     "slug": "mtf-beta-7",
@@ -225,7 +288,20 @@
     "kind": "Groups of Interest",
     "summary": "An international coalition that confronts anomalous threats in its own collection of stories.",
     "source": "https://scp-wiki.wikidot.com/goc-hub-page",
-    "links": []
+    "links": [
+      {
+        "to": "scp-5000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-5000"
+      },
+      {
+        "to": "scp-6001",
+        "evidence": "https://scp-wiki.wikidot.com/scp-6001"
+      },
+      {
+        "to": "scp-6500",
+        "evidence": "https://scp-wiki.wikidot.com/scp-6500"
+      }
+    ]
   },
   {
     "slug": "chaos-insurgency",
@@ -234,7 +310,12 @@
     "kind": "Groups of Interest",
     "summary": "A recurring adversary with varying origins and objectives across continuities.",
     "source": "https://scp-wiki.wikidot.com/chaos-insurgency-hub",
-    "links": []
+    "links": [
+      {
+        "to": "scp-7000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-7000"
+      }
+    ]
   },
   {
     "slug": "serpents-hand",
@@ -243,7 +324,16 @@
     "kind": "Groups of Interest",
     "summary": "A loose movement aligned with the Wanderers’ Library and wider access to the anomalous.",
     "source": "https://scp-wiki.wikidot.com/serpent-s-hand-hub",
-    "links": []
+    "links": [
+      {
+        "to": "scp-5000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-5000"
+      },
+      {
+        "to": "scp-6001",
+        "evidence": "https://scp-wiki.wikidot.com/scp-6001"
+      }
+    ]
   },
   {
     "slug": "broken-god",
@@ -252,7 +342,12 @@
     "kind": "Groups of Interest",
     "summary": "An assembly of religious traditions centered on a fragmented mechanical deity.",
     "source": "https://scp-wiki.wikidot.com/church-of-the-broken-god-hub",
-    "links": []
+    "links": [
+      {
+        "to": "scp-5000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-5000"
+      }
+    ]
   },
   {
     "slug": "marshall-carter-dark",
@@ -261,7 +356,12 @@
     "kind": "Groups of Interest",
     "summary": "A dealer in anomalous artifacts and experiences for an exclusive clientele.",
     "source": "https://scp-wiki.wikidot.com/marshall-carter-and-dark-hub",
-    "links": []
+    "links": [
+      {
+        "to": "scp-6001",
+        "evidence": "https://scp-wiki.wikidot.com/scp-6001"
+      }
+    ]
   },
   {
     "slug": "anderson-robotics",
@@ -270,7 +370,12 @@
     "kind": "Groups of Interest",
     "summary": "A commercial enterprise specializing in anomalous robotics and related technology.",
     "source": "https://scp-wiki.wikidot.com/anderson-robotics-hub",
-    "links": []
+    "links": [
+      {
+        "to": "scp-6001",
+        "evidence": "https://scp-wiki.wikidot.com/scp-6001"
+      }
+    ]
   },
   {
     "slug": "raisa",
@@ -288,7 +393,16 @@
     "kind": "Departments",
     "summary": "The committee reviews the ethical implications of Foundation decisions.",
     "source": "https://scp-wiki.wikidot.com/departments",
-    "links": []
+    "links": [
+      {
+        "to": "scp-5000",
+        "evidence": "https://scp-wiki.wikidot.com/scp-5000"
+      },
+      {
+        "to": "scp-6500",
+        "evidence": "https://scp-wiki.wikidot.com/scp-6500"
+      }
+    ]
   },
   {
     "slug": "tmo",

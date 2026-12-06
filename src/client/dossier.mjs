@@ -42,6 +42,15 @@ document.querySelector('[data-copy]').addEventListener('click',async()=>{
   catch{status.textContent='Copy the dossier URL from your address bar.';}
 });
 document.querySelector('[data-print]').addEventListener('click',()=>window.print());
+let printSections=[];
+window.addEventListener('beforeprint',()=>{
+  printSections=[...doc.querySelectorAll('details:not([open])')];
+  for(const section of printSections)section.open=true;
+});
+window.addEventListener('afterprint',()=>{
+  for(const section of printSections)section.open=false;
+  printSections=[];
+});
 let pending;let moved=false;
 function progress(){
   const bounds=doc.getBoundingClientRect();

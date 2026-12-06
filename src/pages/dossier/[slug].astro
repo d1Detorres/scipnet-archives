@@ -9,6 +9,9 @@ const body = r.html.replace(/href="[^"]*"(?=[^>]*data-dossier="([^"]+)")/g, (mat
 const related = [...new Set([...r.links,...entities.filter(e=>e.links.some(l=>l.to===r.slug)).map(e=>e.slug)])].map(s=>bySlug.get(s)).filter(x=>x!==undefined);
 const prev=articles[index-1], next=articles[index+1];
 const hasExhibit=r.id==='SCP-085';
+const schema = {'@context':'https://schema.org','@type':'CreativeWork',name:r.id+' · '+r.title,identifier:r.id,
+  author:r.authors.map(name=>({'@type':'Person',name})),isBasedOn:r.source,license:r.license,inLanguage:'en',
+  datePublished:r.published?.slice(0,10)||undefined,dateModified:r.updated?.slice(0,10)||undefined};
 ---
 <Shell title={r.id+' · '+r.title} description={r.excerpt||r.title+' by '+r.authors.join(', ')} noIndex>
   <div aria-hidden="true" class="progress"><span></span></div>
@@ -29,8 +32,8 @@ const hasExhibit=r.id==='SCP-085';
       <button type="button" class="button" data-bookmark aria-pressed="false"><Icon name="bookmark" size={16}/><span>Bookmark</span></button>
       <button type="button" class="button" data-reading aria-pressed="false">Reading mode</button>
       <button type="button" class="button" data-immersive aria-pressed="false">Immersive mode</button>
-      <button type="button" class="button" data-text="-1" aria-label="Decrease text size">A−</button>
-      <button type="button" class="button" data-text="1" aria-label="Increase text size">A+</button>
+      <button type="button" class="button" data-text="-1" aria-label="A− Decrease text size">A−</button>
+      <button type="button" class="button" data-text="1" aria-label="A+ Increase text size">A+</button>
       <button type="button" class="button" data-copy>Copy link</button>
       <button type="button" class="button" data-print>Print</button>
       <button type="button" class="button" data-resume hidden>Resume reading</button>
@@ -40,7 +43,7 @@ const hasExhibit=r.id==='SCP-085';
     <div class="article-grid" id="document">
       {r.headings.length>0&&<nav class="contents" aria-label="Contents" data-pagefind-ignore><h2>Contents</h2><ul>{r.headings.map(h=><li><a href={'#'+h.id}>{h.label}</a></li>)}</ul></nav>}
       <article class="prose" aria-label={'Original '+r.id+' text'}>
-        {hasExhibit&&<figure class="exhibit"><img src={url('media/scp-085-cassy.webp')} alt="Cassy, a hand-drawn figure on paper" loading="lazy" width="400" height="391"/><figcaption>Cassy, by Yubi Shines · <a href="https://scp-wiki.wdfiles.com/local--files/scp-085/scp085-03.png">Original exhibit</a> · <a href={r.license}>CC BY-SA 3.0</a></figcaption></figure>}
+        {hasExhibit&&<figure class="exhibit"><img src={url('media/scp-085-cassy.webp')} alt="Cassy, a hand-drawn figure on paper" loading="lazy" width="218" height="240"/><figcaption>Cassy, by Yubi Shines · <a href="https://scp-wiki.wdfiles.com/local--files/scp-085/scp085-03.png">Original exhibit</a> · <a href={r.license}>CC BY-SA 3.0</a></figcaption></figure>}
         <Fragment set:html={body} />
       </article>
     </div>
@@ -51,5 +54,6 @@ const hasExhibit=r.id==='SCP-085';
     {prev&&<a class="button" href={linkFor(prev)}>Previous · {prev.id}</a>}
     {next&&<a class="button" href={linkFor(next)}>Next · {next.id}</a>}
   </nav>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}></script>
   <script>import '../../client/dossier.mjs';</script>
 </Shell>

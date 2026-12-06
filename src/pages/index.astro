@@ -15,13 +15,13 @@ const evidence = entities.filter(e=>e.kind==='Incidents').slice(0,3);
 <Shell title="Operations overview" description="Search the anomaly database, browse SCP dossiers, and explore the fictional Foundation’s containment network.">
   <div class="breadcrumb"><span>OPERATIONS</span><span>/</span><b>ARCHIVES OVERVIEW</b></div>
   <section class="hero">
-    <img class="hero-photo" src={url('media/corridor.webp')} fetchpriority="high" decoding="async" width="1440" height="960" alt="" />
+    <img class="hero-photo" src={url('media/corridor.webp')} fetchpriority="high" decoding="async" width="1440" height="810" alt="" />
     <div class="hero-content">
       <div class="eyebrow hero-kicker"><i></i> FOUNDATION INTELLIGENCE NETWORK</div>
       <h1>SCiPNET <span>Archives</span></h1>
       <p>A field reference for the anomalous. Search SCP dossiers and explore the fictional Foundation’s containment network.</p>
       <form class="hero-search" action={url('search/')} method="get">
-        <Icon name="search" size={20}/><input type="search" name="q" placeholder="Search by SCP number, title, or keyword" aria-label="Search SCP records" autocomplete="off" required/>
+        <Icon name="search" size={20}/><input type="search" name="q" placeholder="SCP number, title, or keyword" aria-label="Search SCP records" autocomplete="off" required/>
         <button class="button primary">Search</button>
       </form>
       <div class="hero-actions"><a href={url('database/')}><Icon name="database" size={15}/> Browse database</a><button type="button" data-random data-fallback={linkFor(featured)}><Icon name="shuffle" size={16}/> Random anomaly</button></div>
@@ -45,7 +45,7 @@ const evidence = entities.filter(e=>e.kind==='Incidents').slice(0,3);
     </section>
     <section class="panel featured-panel">
       <div class="panel-head"><div><div class="eyebrow">DAILY BRIEFING</div><h2>Featured anomaly</h2></div><Icon name="file" size={21}/></div>
-      <a class="feature-art" data-feature-link href={linkFor(featured)} aria-label="Read the featured dossier">
+      <a class="feature-art" data-feature-link href={linkFor(featured)}>
         <span class="feature-target" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="feature-detail"><span class="mono" data-feature-id>{featured.id}</span><strong data-feature-title>{featured.title}</strong></div>
         <div data-feature-class><ClassBadge value={featured.classification}/></div>
