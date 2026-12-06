@@ -1,9 +1,8 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/latin-700.css';
+import headingFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import {url, base} from '../lib/data';
@@ -23,6 +22,7 @@ const sections = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="theme-color" content="#111315" />
+  <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
   {noIndex && <meta name="robots" content="noindex,follow" />}
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title+' · SCiPNET Archives'} />

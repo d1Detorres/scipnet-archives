@@ -2,7 +2,6 @@
 import Shell from '../layouts/Shell.astro';
 import Icon from '../components/Icon.astro';
 import ClassBadge from '../components/ClassBadge.astro';
-import WorldPreview from '../components/WorldPreview.astro';
 import {articles,entities,facilities,recentlyUpdated,series,classes,url,date,classLabel,linkFor} from '../lib/data';
 const past = recentlyUpdated.slice(0,5);
 const added = [...articles].sort((a,b)=>b.published.localeCompare(a.published)).slice(0,5);
@@ -15,7 +14,7 @@ const evidence = entities.filter(e=>e.kind==='Incidents').slice(0,3);
 <Shell title="Operations overview" description="Search the anomaly database, browse SCP dossiers, and explore the fictional Foundation’s containment network.">
   <div class="breadcrumb"><span>OPERATIONS</span><span>/</span><b>ARCHIVES OVERVIEW</b></div>
   <section class="hero">
-    <img class="hero-photo" src={url('media/corridor.webp')} fetchpriority="high" decoding="async" width="1440" height="810" alt="" />
+    <img class="hero-photo" src={url('media/corridor.webp')} srcset={url('media/corridor-small.webp')+' 800w, '+url('media/corridor.webp')+' 1440w'} sizes="(max-width: 740px) 100vw, 80vw" fetchpriority="high" decoding="async" width="1440" height="810" alt="" />
     <div class="hero-content">
       <div class="eyebrow hero-kicker"><i></i> FOUNDATION INTELLIGENCE NETWORK</div>
       <h1>SCiPNET <span>Archives</span></h1>
@@ -57,7 +56,7 @@ const evidence = entities.filter(e=>e.kind==='Incidents').slice(0,3);
   <div class="dashboard-pair second-pair">
     <section class="panel map-panel">
       <div class="panel-head"><div><div class="eyebrow">FACILITIES</div><h2>Global containment network</h2></div><a href={url('map/')} class="quiet-link">Open map <Icon name="arrow" size={14}/></a></div>
-      <a class="map-art" href={url('map/')}><WorldPreview locations={facilities}/></a>
+      <a class="map-art" href={url('map/')}><img src={url('media/world-preview.svg')} class="world" width="720" height="340" loading="lazy" alt="Open the global facility map"/></a>
       <div class="map-foot"><span><i></i> Approximate site location</span><a href={url('directory/?kind=Facilities')}>Facility directory</a></div>
     </section>
     <section class="panel"><div class="panel-head"><div><div class="eyebrow">CONTAINMENT PROFILE</div><h2>Classification distribution</h2></div><Icon name="layers" size={21}/></div>

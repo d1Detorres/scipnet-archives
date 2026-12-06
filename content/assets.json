@@ -6,7 +6,7 @@
     "source": "https://scp-wiki.wikidot.com/art:foundation-icons",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "modifications": "Displayed in reverse on dark backgrounds."
+    "modifications": "Resized and palette-optimized. Displayed in reverse on dark backgrounds."
   },
   {
     "file": "public/media/scp-085-cassy.webp",
@@ -58,5 +58,14 @@
     "source": "https://github.com/jpt/barlow",
     "license": "SIL Open Font License 1.1",
     "licenseUrl": "https://openfontlicense.org/"
+  },
+  {
+    "file": "public/media/corridor-small.webp",
+    "title": "Research facility corridor",
+    "creator": "SCiPNET Archives (generated for this project)",
+    "source": "https://github.com/d1Detorres/scipnet-archives",
+    "license": "CC BY-SA 3.0 dedication to the extent rights apply",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Mobile-sized 800-pixel WebP derivative of the original corridor illustration."
   }
 ]

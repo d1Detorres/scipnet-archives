@@ -2,6 +2,7 @@ import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import lighthouse from 'lighthouse';
+import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import {chromium} from '@playwright/test';
 const port=4330;
 const debugPort=9331;
@@ -21,11 +22,7 @@ try{
   const summary={};
   for(const [device,location] of [['mobile',site],['desktop',site],['mobile dossier',new URL('dossier/scp-087/',site).href]]){
     const desktop=device==='desktop';
-    const settings={
-      extends:'lighthouse:default',
-      settings:desktop?{formFactor:'desktop',screenEmulation:{mobile:false,width:1430,height:900,deviceScaleFactor:1,disabled:false},throttlingMethod:'simulate'}:{formFactor:'mobile',throttlingMethod:'simulate'},
-    };
-    const result=await lighthouse(location,{port:debugPort,output:'html',logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']},settings);
+    const result=await lighthouse(location,{port:debugPort,output:'html',logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']},desktop?desktopConfig:undefined);
     const {lhr}=result;
     summary[device]={
       ...Object.fromEntries(Object.entries(lhr.categories).map(([key,value])=>[key,Math.round(value.score*100)])),
